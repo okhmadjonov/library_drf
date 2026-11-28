@@ -36,10 +36,18 @@ class BookSerializer(serializers.ModelSerializer):
             "pages",
             "is_available",
             "cover",
+            "owner",
+            "is_published",
             "created_at",
             "updated_at",
         ]
-        read_only_fields = ["id", "created_at", "updated_at"]
+        read_only_fields = [
+            "id",
+            "owner",
+            "is_published",
+            "created_at",
+            "updated_at",
+        ]
 
     def validate_isbn(self, value):
         if not (value.isdigit() and len(value) == 13):

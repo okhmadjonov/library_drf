@@ -1,5 +1,5 @@
 from django.db import models
-
+from django.conf import settings
 
 class Author(models.Model):
     name = models.CharField(max_length=150)
@@ -26,6 +26,14 @@ class Book(models.Model):
     pages = models.PositiveSmallIntegerField()
     is_available = models.BooleanField(default=True)
     cover = models.ImageField(upload_to="covers/", null=True, blank=True)
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="uploaded_books",
+    )
+    is_published = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

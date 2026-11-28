@@ -25,6 +25,7 @@ class Book(models.Model):
     published_year = models.PositiveSmallIntegerField()
     pages = models.PositiveSmallIntegerField()
     is_available = models.BooleanField(default=True)
+    cover = models.ImageField(upload_to="covers/", null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

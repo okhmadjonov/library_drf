@@ -4,6 +4,8 @@ from rest_framework import serializers
 
 from .models import Author, Book
 
+MAX_COVER_SIZE = 2 * 1024 * 1024  # 2 MB
+
 
 class AuthorSerializer(serializers.ModelSerializer):
     class Meta:
@@ -33,8 +35,9 @@ class BookSerializer(serializers.ModelSerializer):
             "published_year",
             "pages",
             "is_available",
-            # "created_at",
-            # "updated_at",
+            "cover",
+            "created_at",
+            "updated_at",
         ]
         read_only_fields = ["id", "created_at", "updated_at"]
 
@@ -53,8 +56,12 @@ class BookSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError("A book must have at least 1 page.")
         return value
 
+    def validate_cover(self, value):
+        if value and value.size > MAX_COVER_SIZE:
+            raise serializers.ValidationError("Cover image must be 2 MB or smaller.")
+        return value
+
     def validate(self, attrs):
-        # PATCH sends only some fields, so fall back to the saved values
         author = attrs.get("author", getattr(self.instance, "author", None))
         year = attrs.get("published_year", getattr(self.instance, "published_year", None))
 
